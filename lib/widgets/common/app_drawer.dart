@@ -57,21 +57,13 @@ class AppDrawer extends StatelessWidget {
                           ),
                         ],
                       )
-                    : const Column(
+                    : Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         mainAxisAlignment: MainAxisAlignment.end,
                         children: [
-                          Text(
-                            'JasaJoki',
-                            style: TextStyle(
-                              color: Colors.black,
-                              fontSize: 24,
-                              fontWeight: FontWeight.bold,
-                            ),
-                          ),
-                          Text(
-                            'Partner Gaming Terpercaya',
-                            style: TextStyle(color: Colors.black87),
+                          Image.asset(
+                            'assets/images/Logo Joki Jaki.png',
+                            height: 60,
                           ),
                         ],
                       ),

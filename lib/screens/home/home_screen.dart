@@ -60,21 +60,9 @@ class _HomeScreenState extends State<HomeScreen> {
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
                         const Spacer(),
-                        Text(
-                          company.name,
-                          style: const TextStyle(
-                            fontSize: 40,
-                            fontWeight: FontWeight.bold,
-                            color: Colors.white,
-                          ),
-                        ),
-                        const SizedBox(height: 8),
-                        Text(
-                          company.tagline,
-                          style: const TextStyle(
-                            fontSize: 18,
-                            color: Colors.white,
-                          ),
+                          Image.asset(
+                            'assets/images/Logo Joki Jaki.png',
+                            height: 120,
                         ),
                         const SizedBox(height: 24),
                         if (isLoggedIn) ...[
@@ -436,20 +424,11 @@ class _HomeScreenState extends State<HomeScreen> {
       margin: const EdgeInsets.only(top: 32),
       padding: const EdgeInsets.all(24),
       color: AppTheme.surfaceColor,
-      child: const Column(
+      child: Column(
         children: [
-          Text(
-            'JasaJoki',
-            style: TextStyle(
-              fontSize: 20,
-              fontWeight: FontWeight.bold,
-              color: AppTheme.primaryColor,
-            ),
-          ),
-          SizedBox(height: 4),
-          Text(
-            'Partner Gaming Terpercaya',
-            style: TextStyle(color: AppTheme.textMuted, fontSize: 12),
+          Image.asset(
+            'assets/images/Logo Joki Jaki.png',
+            height: 100,
           ),
           SizedBox(height: 16),
           Text(

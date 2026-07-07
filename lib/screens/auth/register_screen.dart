@@ -68,13 +68,9 @@ class _RegisterScreenState extends State<RegisterScreen> {
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    const Text(
-                      'JasaJoki',
-                      style: TextStyle(
-                        fontSize: 36,
-                        fontWeight: FontWeight.bold,
-                        color: Colors.black,
-                      ),
+                    Image.asset(
+                      'assets/images/Logo Joki Jaki.png',
+                      height: 120,
                     ),
                     const SizedBox(height: 48),
                     Card(

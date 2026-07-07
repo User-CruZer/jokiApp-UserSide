@@ -30,21 +30,9 @@ class CompanyProfileScreen extends StatelessWidget {
               ),
               child: Column(
                 children: [
-                  const Text(
-                    'JasaJoki',
-                    style: TextStyle(
-                      fontSize: 36,
-                      fontWeight: FontWeight.bold,
-                      color: AppTheme.primaryColor,
-                    ),
-                  ),
-                  const SizedBox(height: 8),
-                  Text(
-                    company.tagline,
-                    style: const TextStyle(
-                      fontSize: 16,
-                      color: AppTheme.textSecondary,
-                    ),
+                  Image.asset(
+                    'assets/images/Logo Joki Jaki.png',
+                    height: 120,
                   ),
                 ],
               ),
