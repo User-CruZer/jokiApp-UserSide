@@ -5,6 +5,7 @@ import '../../core/utils/helpers.dart';
 import '../../providers/auth_provider.dart';
 import '../../providers/game_provider.dart';
 import '../../providers/service_provider.dart';
+import '../../models/company_info.dart';
 import '../../services/data_service.dart';
 import '../../widgets/common/app_drawer.dart';
 
@@ -171,7 +172,7 @@ class _HomeScreenState extends State<HomeScreen> {
     );
   }
 
-  Widget _buildStatsBar(dynamic company) {
+  Widget _buildStatsBar(CompanyInfo company) {
     return Container(
       padding: const EdgeInsets.symmetric(vertical: 16, horizontal: 8),
       color: AppTheme.surfaceColor,

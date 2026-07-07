@@ -295,7 +295,7 @@ class _CustomerOrderDetailScreenState
                                     ),
                                     Text(
                                       Helpers.timeAgo(
-                                          p.createdAt!),
+                                          p.createdAt ?? DateTime(2000)),
                                       style: const TextStyle(
                                         fontSize: 10,
                                         color:

@@ -112,7 +112,7 @@ class JockeyProfileScreen extends StatelessWidget {
                                   size: 14),
                               const Spacer(),
                               Text(
-                                Helpers.timeAgo(review.createdAt!),
+                                Helpers.timeAgo(review.createdAt ?? DateTime(2000)),
                                 style: const TextStyle(
                                   fontSize: 10,
                                   color: AppTheme.textMuted,

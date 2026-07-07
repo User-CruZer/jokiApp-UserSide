@@ -340,7 +340,7 @@ class _ServiceDetailScreenState extends State<ServiceDetailScreen> {
                                         ),
                                         Text(
                                           Helpers.timeAgo(
-                                              review.createdAt!),
+                                              review.createdAt ?? DateTime(2000)),
                                           style: const TextStyle(
                                             fontSize: 10,
                                             color:
