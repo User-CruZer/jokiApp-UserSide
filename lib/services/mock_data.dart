@@ -125,34 +125,65 @@ class MockData {
       {
         'name': 'Genshin Impact',
         'slug': 'genshin-impact',
-        'description':
-            'Game open-world RPG dari miHoYo dengan sistem gacha karakter dan senjata.',
+        'description': 'Game open-world RPG dari miHoYo dengan sistem gacha karakter dan senjata.',
         'publisher': 'miHoYo',
         'genre': 'RPG, Open World',
       },
       {
-        'name': 'Honor of Kings',
-        'slug': 'honor-of-kings',
-        'description':
-            'Game MOBA populer dari Tencent dengan berbagai hero dan skin.',
-        'publisher': 'Tencent',
-        'genre': 'MOBA',
+        'name': 'Neverness To Everness',
+        'slug': 'neverness-to-everness',
+        'description': 'Game open-world RPG supernatural dari Hotta Studio.',
+        'publisher': 'Hotta Studio',
+        'genre': 'RPG, Open World',
       },
       {
-        'name': 'Mobile Legends',
-        'slug': 'mobile-legends',
-        'description':
-            'Game MOBA 5v5 yang sangat populer di Asia Tenggara.',
-        'publisher': 'Moonton',
-        'genre': 'MOBA',
+        'name': 'Wuthering Waves',
+        'slug': 'wuthering-waves',
+        'description': 'Game open-world action RPG dari Kuro Games.',
+        'publisher': 'Kuro Games',
+        'genre': 'RPG, Open World, Action',
       },
       {
-        'name': 'Fortnite',
-        'slug': 'fortnite',
-        'description':
-            'Game battle royale dari Epic Games dengan berbagai skin dan battle pass.',
-        'publisher': 'Epic Games',
-        'genre': 'Battle Royale',
+        'name': 'Arknights',
+        'slug': 'arknights',
+        'description': 'Game tower defense RPG dari Hypergryph.',
+        'publisher': 'Hypergryph',
+        'genre': 'Tower Defense, RPG',
+      },
+      {
+        'name': 'Arknights: Endfield',
+        'slug': 'arknights-endfield',
+        'description': 'Game RPG strategi real-time 3D dari Hypergryph.',
+        'publisher': 'Hypergryph',
+        'genre': 'RPG, Strategy',
+      },
+      {
+        'name': 'Punishing Gray Raven',
+        'slug': 'punishing-gray-raven',
+        'description': 'Game action RPG sci-fi dari Kuro Games.',
+        'publisher': 'Kuro Games',
+        'genre': 'Action RPG',
+      },
+      {
+        'name': 'Honkai: Star Rail',
+        'slug': 'honkai-star-rail',
+        'description': 'Game turn-based RPG dari miHoYo dengan setting luar angkasa.',
+        'publisher': 'miHoYo',
+        'genre': 'Turn-based RPG',
+      },
+      {
+        'name': 'Guardian Tales',
+        'slug': 'guardian-tales',
+        'description': 'Game action RPG petualangan pixel dari Kong Studios.',
+        'publisher': 'Kong Studios',
+        'genre': 'Action RPG, Adventure',
+      },
+      {
+        'name': 'Reverse 1999',
+        'slug': 'reverse-1999',
+        'description': 'Game turn-based RPG dengan tema time-travel dari Bluepoch.',
+        'publisher': 'Bluepoch',
+        'genre': 'Turn-based RPG',
       },
     ];
 
@@ -171,26 +202,13 @@ class MockData {
 
   static void _seedServiceCategories() {
     final games = MockData.games;
-    final categoryData = [
-      { 'gameId': games[0].id, 'name': 'Battle Pass', 'slug': 'battle-pass' },
-      { 'gameId': games[0].id, 'name': 'Top Up', 'slug': 'top-up' },
-      { 'gameId': games[0].id, 'name': 'Daily Commissions', 'slug': 'daily-comissions' },
-      { 'gameId': games[1].id, 'name': 'Rank Push', 'slug': 'rank-push' },
-      { 'gameId': games[1].id, 'name': 'Skin & Top Up', 'slug': 'skin-top-up' },
-      { 'gameId': games[2].id, 'name': 'Rank Push', 'slug': 'rank-push' },
-      { 'gameId': games[2].id, 'name': 'Skin & Top Up', 'slug': 'skin-top-up' },
-      { 'gameId': games[3].id, 'name': 'Battle Pass', 'slug': 'battle-pass' },
-      { 'gameId': games[3].id, 'name': 'Skin & Top Up', 'slug': 'skin-top-up' },
-    ];
-
-    for (final data in categoryData) {
-      final gameId = data['gameId'] as int;
+    for (final game in games) {
       categories.add(ServiceCategory(
         id: nextId,
-        gameId: gameId,
-        name: data['name'] as String,
-        slug: data['slug'] as String,
-        game: games.firstWhere((g) => g.id == gameId),
+        gameId: game.id,
+        name: 'Joki',
+        slug: 'joki',
+        game: game,
       ));
     }
   }
@@ -200,128 +218,241 @@ class MockData {
     final serviceData = [
       {
         'gameId': games[0].id,
-        'category': 'Battle Pass',
-        'name': 'Battle Pass Genshin Impact',
-        'slug': 'battle-pass-genshin-impact',
-        'type': 'Battle Pass',
-        'subType': 'Gnostic Hymn',
-        'description':
-            'Jasa naikkan Battle Pass Genshin Impact Anda hingga level 50.',
-        'price': 85000,
-        'duration': '3-5 Hari',
+        'name': 'Spiral Abyss',
+        'slug': 'spiral-abyss',
+        'type': 'Joki',
+        'subType': 'Spiral Abyss',
+        'description': 'Jasa joki Spiral Abyss Genshin Impact.',
+        'price': 25000,
+        'duration': '1-2 Jam',
         'requirements': 'Login info Genshin Impact',
       },
       {
         'gameId': games[0].id,
-        'category': 'Top Up',
-        'name': 'Top Up Genesis Crystal',
-        'slug': 'top-up-genesis-crystal',
-        'type': 'Top Up',
-        'subType': 'Genesis Crystal',
-        'description':
-            'Top up Genesis Crystal dengan harga terbaik.',
-        'price': 15000,
-        'duration': '1x24 Jam',
-        'requirements': 'UID Game',
-        'discountPrice': 13500,
-      },
-      {
-        'gameId': games[0].id,
-        'category': 'Daily Commissions',
-        'name': 'Daily Commissions Genshin',
-        'slug': 'daily-commisions-genshin',
-        'type': 'Daily',
-        'subType': 'Commissions',
-        'description':
-            'Jasa mengerjakan daily commissions Genshin Impact.',
-        'price': 50000,
-        'duration': '1 Hari',
-        'requirements': 'Login info',
+        'name': 'Stygian Onslaught',
+        'slug': 'stygian-onslaught',
+        'type': 'Joki',
+        'subType': 'Stygian Onslaught',
+        'description': 'Jasa joki Stygian Onslaught Genshin Impact.',
+        'price': 25000,
+        'duration': '1-2 Jam',
+        'requirements': 'Login info Genshin Impact',
       },
       {
         'gameId': games[1].id,
-        'category': 'Rank Push',
-        'name': 'Rank Push Mobile Legends',
-        'slug': 'rank-push-ml',
-        'type': 'Rank Push',
-        'subType': 'Joki Rank',
-        'description':
-            'Push rank Mobile Legends Anda ke tier yang diinginkan.',
-        'price': 100000,
-        'duration': '2-7 Hari',
-        'requirements': 'Login info Mobile Legends',
-      },
-      {
-        'gameId': games[1].id,
-        'category': 'Rank Push',
-        'name': 'Rank Push Legend',
-        'slug': 'rank-push-legend',
-        'type': 'Rank Push',
-        'subType': 'Joki Rank Legend',
-        'description':
-            'Push rank hingga Legend dengan win rate tinggi.',
-        'price': 200000,
-        'duration': '3-10 Hari',
-        'requirements': 'Login info',
-      },
-      {
-        'gameId': games[1].id,
-        'category': 'Skin & Top Up',
-        'name': 'Top Up Diamond ML',
-        'slug': 'top-up-diamond-ml',
-        'type': 'Top Up',
-        'subType': 'Diamond',
-        'description': 'Top up Diamond Mobile Legends murah dan cepat.',
-        'price': 12000,
-        'duration': '1x24 Jam',
-        'requirements': 'User ID & Server',
+        'name': 'Beyond The Rails Guide',
+        'slug': 'beyond-the-rails-guide',
+        'type': 'Joki',
+        'subType': 'Beyond The Rails Guide',
+        'description': 'Jasa joki Beyond The Rails Guide Neverness To Everness.',
+        'price': 25000,
+        'duration': '1-2 Jam',
+        'requirements': 'Login info Neverness To Everness',
       },
       {
         'gameId': games[2].id,
-        'category': 'Rank Push',
-        'name': 'Rank Push Honor of Kings',
-        'slug': 'rank-push-hok',
-        'type': 'Rank Push',
-        'subType': 'Joki Rank',
-        'description':
-            'Push rank Honor of Kings Anda ke tier tertinggi.',
-        'price': 150000,
-        'duration': '3-7 Hari',
-        'requirements': 'Login info Honor of Kings',
+        'name': 'Tower Of Adversity',
+        'slug': 'tower-of-adversity',
+        'type': 'Joki',
+        'subType': 'Tower Of Adversity',
+        'description': 'Jasa joki Tower Of Adversity Wuthering Waves.',
+        'price': 20000,
+        'duration': '1-2 Jam',
+        'requirements': 'Login info Wuthering Waves',
+      },
+      {
+        'gameId': games[2].id,
+        'name': 'Whimpering Waste',
+        'slug': 'whimpering-waste',
+        'type': 'Joki',
+        'subType': 'Whimpering Waste',
+        'description': 'Jasa joki Whimpering Waste Wuthering Waves.',
+        'price': 15000,
+        'duration': '1-2 Jam',
+        'requirements': 'Login info Wuthering Waves',
+      },
+      {
+        'gameId': games[2].id,
+        'name': 'Double Pawns Matrix',
+        'slug': 'double-pawns-matrix',
+        'type': 'Joki',
+        'subType': 'Double Pawns Matrix',
+        'description': 'Jasa joki Double Pawns Matrix Wuthering Waves.',
+        'price': 35000,
+        'duration': '1-2 Jam',
+        'requirements': 'Login info Wuthering Waves',
       },
       {
         'gameId': games[3].id,
-        'category': 'Battle Pass',
-        'name': 'Battle Pass Fortnite',
-        'slug': 'battle-pass-fortnite',
-        'type': 'Battle Pass',
-        'subType': 'Complete Battle Pass',
-        'description':
-            'Selesaikan Battle Pass Fortnite Anda hingga level 100.',
-        'price': 120000,
-        'duration': '5-10 Hari',
-        'requirements': 'Login info Fortnite',
+        'name': 'Contingency Contract (CC)',
+        'slug': 'contingency-contract-cc',
+        'type': 'Joki',
+        'subType': 'Contingency Contract (CC)',
+        'description': 'Jasa joki Contingency Contract Arknights.',
+        'price': 15000,
+        'duration': '1-2 Jam',
+        'requirements': 'Login info Arknights',
       },
       {
-        'gameId': games[3].id,
-        'category': 'Skin & Top Up',
-        'name': 'Top Up V-Bucks',
-        'slug': 'top-up-vbucks',
-        'type': 'Top Up',
-        'subType': 'V-Bucks',
-        'description':
-            'Top up V-Bucks Fortnite dengan harga spesial.',
+        'gameId': games[4].id,
+        'name': 'Umbral Monument',
+        'slug': 'umbral-monument',
+        'type': 'Joki',
+        'subType': 'Umbral Monument',
+        'description': 'Jasa joki Umbral Monument Arknights: Endfield.',
+        'price': 20000,
+        'duration': '1-2 Jam',
+        'requirements': 'Login info Arknights: Endfield',
+      },
+      {
+        'gameId': games[4].id,
+        'name': 'Contingency Contract',
+        'slug': 'contingency-contract',
+        'type': 'Joki',
+        'subType': 'Contingency Contract',
+        'description': 'Jasa joki Contingency Contract Arknights: Endfield.',
         'price': 25000,
-        'duration': '1x24 Jam',
-        'requirements': 'Email Epic Games',
+        'duration': '1-2 Jam',
+        'requirements': 'Login info Arknights: Endfield',
+      },
+      {
+        'gameId': games[5].id,
+        'name': 'Warzone',
+        'slug': 'warzone',
+        'type': 'Joki',
+        'subType': 'Warzone',
+        'description': 'Jasa joki Warzone Punishing Gray Raven.',
+        'price': 15000,
+        'duration': '1-2 Jam',
+        'requirements': 'Login info Punishing Gray Raven',
+      },
+      {
+        'gameId': games[5].id,
+        'name': 'Phantom Pain Cage',
+        'slug': 'phantom-pain-cage',
+        'type': 'Joki',
+        'subType': 'Phantom Pain Cage',
+        'description': 'Jasa joki Phantom Pain Cage Punishing Gray Raven.',
+        'price': 15000,
+        'duration': '1-2 Jam',
+        'requirements': 'Login info Punishing Gray Raven',
+      },
+      {
+        'gameId': games[5].id,
+        'name': 'Norman Revival Plan',
+        'slug': 'norman-revival-plan',
+        'type': 'Joki',
+        'subType': 'Norman Revival Plan',
+        'description': 'Jasa joki Norman Revival Plan Punishing Gray Raven.',
+        'price': 15000,
+        'duration': '1-2 Jam',
+        'requirements': 'Login info Punishing Gray Raven',
+      },
+      {
+        'gameId': games[6].id,
+        'name': 'Memory Of Chaos',
+        'slug': 'memory-of-chaos',
+        'type': 'Joki',
+        'subType': 'Memory Of Chaos',
+        'description': 'Jasa joki Memory Of Chaos Honkai: Star Rail.',
+        'price': 15000,
+        'duration': '1-2 Jam',
+        'requirements': 'Login info Honkai: Star Rail',
+      },
+      {
+        'gameId': games[6].id,
+        'name': 'Pure Fiction',
+        'slug': 'pure-fiction',
+        'type': 'Joki',
+        'subType': 'Pure Fiction',
+        'description': 'Jasa joki Pure Fiction Honkai: Star Rail.',
+        'price': 15000,
+        'duration': '1-2 Jam',
+        'requirements': 'Login info Honkai: Star Rail',
+      },
+      {
+        'gameId': games[6].id,
+        'name': 'Apocalyptic Shadow',
+        'slug': 'apocalyptic-shadow',
+        'type': 'Joki',
+        'subType': 'Apocalyptic Shadow',
+        'description': 'Jasa joki Apocalyptic Shadow Honkai: Star Rail.',
+        'price': 15000,
+        'duration': '1-2 Jam',
+        'requirements': 'Login info Honkai: Star Rail',
+      },
+      {
+        'gameId': games[7].id,
+        'name': 'Arena',
+        'slug': 'arena',
+        'type': 'Joki',
+        'subType': 'Arena',
+        'description': 'Jasa joki Arena Guardian Tales.',
+        'price': 15000,
+        'duration': '1-2 Jam',
+        'requirements': 'Login info Guardian Tales',
+      },
+      {
+        'gameId': games[7].id,
+        'name': 'Boss Rush',
+        'slug': 'boss-rush',
+        'type': 'Joki',
+        'subType': 'Boss Rush',
+        'description': 'Jasa joki Boss Rush Guardian Tales.',
+        'price': 15000,
+        'duration': '1-2 Jam',
+        'requirements': 'Login info Guardian Tales',
+      },
+      {
+        'gameId': games[7].id,
+        'name': 'Raid',
+        'slug': 'raid',
+        'type': 'Joki',
+        'subType': 'Raid',
+        'description': 'Jasa joki Raid Guardian Tales.',
+        'price': 15000,
+        'duration': '1-2 Jam',
+        'requirements': 'Login info Guardian Tales',
+      },
+      {
+        'gameId': games[7].id,
+        'name': 'Guild Modes',
+        'slug': 'guild-modes',
+        'type': 'Joki',
+        'subType': 'Guild Modes',
+        'description': 'Jasa joki Guild Modes Guardian Tales.',
+        'price': 15000,
+        'duration': '1-2 Jam',
+        'requirements': 'Login info Guardian Tales',
+      },
+      {
+        'gameId': games[8].id,
+        'name': 'Tides Of Thought',
+        'slug': 'tides-of-thought',
+        'type': 'Joki',
+        'subType': 'Tides Of Thought',
+        'description': 'Jasa joki Tides Of Thought Reverse 1999.',
+        'price': 15000,
+        'duration': '1-2 Jam',
+        'requirements': 'Login info Reverse 1999',
+      },
+      {
+        'gameId': games[8].id,
+        'name': 'Limbo',
+        'slug': 'limbo',
+        'type': 'Joki',
+        'subType': 'Limbo',
+        'description': 'Jasa joki Limbo Reverse 1999.',
+        'price': 15000,
+        'duration': '1-2 Jam',
+        'requirements': 'Login info Reverse 1999',
       },
     ];
 
     for (final data in serviceData) {
       final gameId = data['gameId'] as int;
-      final categoryName = data['category'] as String;
       final category = categories.firstWhere(
-        (c) => c.gameId == gameId && c.name == categoryName,
+        (c) => c.gameId == gameId,
       );
 
       services.add(Service(
@@ -334,14 +465,10 @@ class MockData {
         slug: data['slug'] as String,
         description: data['description'] as String,
         price: (data['price'] as num).toDouble(),
-        discountPrice: data['discountPrice'] != null
-            ? (data['discountPrice'] as num).toDouble()
-            : null,
         estimatedDuration: data['duration'] as String?,
         requirements: data['requirements'] as String?,
         whatsIncluded: 'Proses cepat dan aman\nStok selalu tersedia\nGaransi',
-        isFeatured: [true, false, true, false, true, false, true, false, true]
-            [services.length],
+        isFeatured: true,
         serviceCategory: category,
         createdAt: DateTime(2024, 2, 1),
       ));
@@ -354,9 +481,9 @@ class MockData {
     final jockey1 = users.firstWhere((u) => u.email == 'joki1@jasajoki.com');
     final jockey2 = users.firstWhere((u) => u.email == 'joki2@jasajoki.com');
     final gi = games.firstWhere((g) => g.slug == 'genshin-impact');
-    final hok = games.firstWhere((g) => g.slug == 'honor-of-kings');
-    final bpGi = services.firstWhere(
-        (s) => s.slug == 'battle-pass-genshin-impact');
+    final ww = games.firstWhere((g) => g.slug == 'wuthering-waves');
+    final abyss = services.firstWhere((s) => s.slug == 'spiral-abyss');
+    final tot = services.firstWhere((s) => s.slug == 'tower-of-adversity');
     const fee = 0.05;
 
     final order1 = Order(
@@ -365,10 +492,10 @@ class MockData {
       customerId: customer1.id,
       jockeyId: jockey1.id,
       gameId: gi.id,
-      serviceId: bpGi.id,
-      price: bpGi.price,
-      fee: bpGi.price * fee,
-      total: bpGi.price * (1 + fee),
+      serviceId: abyss.id,
+      price: abyss.price,
+      fee: abyss.price * fee,
+      total: abyss.price * (1 + fee),
       gameUsername: 'budi_gaming',
       gameUid: '812345678',
       gameServer: 'Asia',
@@ -380,7 +507,7 @@ class MockData {
       customer: customer1,
       jockey: jockey1,
       game: gi,
-      service: bpGi,
+      service: abyss,
       createdAt: DateTime(2024, 3, 1),
     );
     orders.add(order1);
@@ -400,16 +527,16 @@ class MockData {
 
     orderProgresses.addAll([
       OrderProgress(id: nextId, orderId: order1.id, jockeyId: jockey1.id,
-          description: 'Memulai pengerjaan battle pass',
+          description: 'Memulai joki Spiral Abyss',
           progressPercentage: 10, createdAt: DateTime(2024, 3, 2)),
       OrderProgress(id: nextId, orderId: order1.id, jockeyId: jockey1.id,
-          description: 'Progress 50% battle pass',
+          description: 'Progress 50% Spiral Abyss',
           progressPercentage: 50, createdAt: DateTime(2024, 3, 3)),
       OrderProgress(id: nextId, orderId: order1.id, jockeyId: jockey1.id,
-          description: 'Battle pass hampir selesai',
+          description: 'Spiral Abyss hampir selesai',
           progressPercentage: 85, createdAt: DateTime(2024, 3, 4)),
       OrderProgress(id: nextId, orderId: order1.id, jockeyId: jockey1.id,
-          description: 'Battle pass selesai 100%',
+          description: 'Spiral Abyss selesai 100%',
           progressPercentage: 100, createdAt: DateTime(2024, 3, 5)),
     ]);
 
@@ -418,21 +545,21 @@ class MockData {
       orderCode: 'JJK-1002',
       customerId: customer2.id,
       jockeyId: jockey2.id,
-      gameId: hok.id,
-      serviceId: services.firstWhere((s) => s.slug == 'rank-push-hok').id,
-      price: 150000,
-      fee: 150000 * fee,
-      total: 150000 * (1 + fee),
+      gameId: ww.id,
+      serviceId: tot.id,
+      price: tot.price,
+      fee: tot.price * fee,
+      total: tot.price * (1 + fee),
       gameUsername: 'siti_rh',
       gameUid: '876543210',
-      gameServer: 'Indonesia',
+      gameServer: 'Asia',
       status: 'in_progress',
       acceptedAt: DateTime(2024, 3, 10),
       credentialVisible: true,
       customer: customer2,
       jockey: jockey2,
-      game: hok,
-      service: services.firstWhere((s) => s.slug == 'rank-push-hok'),
+      game: ww,
+      service: tot,
       createdAt: DateTime(2024, 3, 8),
     );
     orders.add(order2);
@@ -450,26 +577,27 @@ class MockData {
 
     orderProgresses.addAll([
       OrderProgress(id: nextId, orderId: order2.id, jockeyId: jockey2.id,
-          description: 'Mulai push rank',
+          description: 'Mulai joki Tower Of Adversity',
           progressPercentage: 15, createdAt: DateTime(2024, 3, 10)),
       OrderProgress(id: nextId, orderId: order2.id, jockeyId: jockey2.id,
           description: 'Progress 40% menuju target',
           progressPercentage: 40, createdAt: DateTime(2024, 3, 12)),
     ]);
 
+    final stylgian = services.firstWhere((s) => s.slug == 'stygian-onslaught');
     final order3 = Order(
       id: nextId,
       orderCode: 'JJK-1003',
       customerId: customer1.id,
       gameId: gi.id,
-      serviceId: services.firstWhere((s) => s.slug == 'top-up-genesis-crystal').id,
-      price: 13500,
-      fee: 13500 * fee,
-      total: 13500 * (1 + fee),
+      serviceId: stylgian.id,
+      price: stylgian.price,
+      fee: stylgian.price * fee,
+      total: stylgian.price * (1 + fee),
       status: 'pending',
       customer: customer1,
       game: gi,
-      service: services.firstWhere((s) => s.slug == 'top-up-genesis-crystal'),
+      service: stylgian,
       createdAt: DateTime(2024, 3, 15),
     );
     orders.add(order3);
@@ -485,10 +613,10 @@ class MockData {
       customerId: customer1.id,
       jockeyId: jockey1.id,
       gameId: gi.id,
-      serviceId: bpGi.id,
-      price: bpGi.price,
-      fee: bpGi.price * fee,
-      total: bpGi.price * (1 + fee),
+      serviceId: abyss.id,
+      price: abyss.price,
+      fee: abyss.price * fee,
+      total: abyss.price * (1 + fee),
       gameUsername: 'budi_alt',
       gameUid: '998877665',
       gameServer: 'America',
@@ -499,7 +627,7 @@ class MockData {
       customer: customer1,
       jockey: jockey1,
       game: gi,
-      service: bpGi,
+      service: abyss,
       createdAt: DateTime(2024, 3, 10),
     );
     orders.add(order4);
@@ -518,8 +646,7 @@ class MockData {
     final customer1 = users.firstWhere((u) => u.email == 'customer1@gmail.com');
     final jockey1 = users.firstWhere((u) => u.email == 'joki1@jasajoki.com');
     final gi = games.firstWhere((g) => g.slug == 'genshin-impact');
-    final bpGi = services.firstWhere(
-        (s) => s.slug == 'battle-pass-genshin-impact');
+    final abyss = services.firstWhere((s) => s.slug == 'spiral-abyss');
     final completedOrder = orders.firstWhere((o) => o.status == 'completed');
 
     reviews.add(Review(
@@ -528,14 +655,14 @@ class MockData {
       customerId: customer1.id,
       jockeyId: jockey1.id,
       gameId: gi.id,
-      serviceId: bpGi.id,
+      serviceId: abyss.id,
       rating: 5,
       reviewText:
-          'Pelayanan sangat baik! Battle pass selesai lebih cepat dari estimasi. Recommended!',
+          'Pelayanan sangat baik! Spiral Abyss selesai lebih cepat dari estimasi. Recommended!',
       customer: customer1,
       jockey: jockey1,
       game: gi,
-      service: bpGi,
+      service: abyss,
       order: completedOrder,
       createdAt: DateTime(2024, 3, 6),
     ));
@@ -546,7 +673,7 @@ class MockData {
       name: 'JasaJoki',
       tagline: 'Partner Gaming Terpercaya Anda',
       description:
-          'JasaJoki adalah platform marketplace yang menghubungkan pemain game dengan joki profesional. Kami menyediakan berbagai layanan joki game mulai dari battle pass, rank push, top up, hingga daily commissions untuk game-game populer seperti Genshin Impact, Mobile Legends, Honor of Kings, dan Fortnite.',
+          'JasaJoki adalah platform marketplace yang menghubungkan pemain game dengan joki profesional. Kami menyediakan berbagai layanan joki game untuk game-game populer seperti Genshin Impact, Wuthering Waves, Honkai: Star Rail, dan masih banyak lagi.',
       vision:
           'Menjadi platform jasa joki game terbesar dan terpercaya di Indonesia.',
       mission:
@@ -562,9 +689,9 @@ class MockData {
       twitter: 'jasajoki_id',
       discord: 'discord.gg/jasajoki',
       foundedYear: 2023,
-      totalCustomers: 1500,
-      totalJockeys: 50,
-      totalOrdersCompleted: 5000,
+      totalCustomers: 69,
+      totalJockeys: 12,
+      totalOrdersCompleted: 146,
       averageRating: 4.8,
     );
   }
