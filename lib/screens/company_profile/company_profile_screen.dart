@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import '../../core/theme/app_theme.dart';
 import '../../services/data_service.dart';
 
@@ -50,9 +51,9 @@ class CompanyProfileScreen extends StatelessWidget {
                     ),
                   ),
                   const SizedBox(height: 12),
-                  Text(
-                    company.description,
-                    style: const TextStyle(
+                  const Text(
+                    'Joki Jaki adalah platform marketplace yang menghubungkan client dengan penjoki. Kami menyediakan berbagai layanan joki game mulai dari perawatan akun, joki gendong, joki endgame, hingga berbagai joki event lainnya untuk game seperti, Genshin Impact, NTE, Wuthering waves, Arknights, arknights: endfield, Punishing Gray Raven, Honkai: Star Rail, Guardian Tales, dan Reverse: 1999.',
+                    style: TextStyle(
                       color: AppTheme.textSecondary,
                       height: 1.6,
                       fontSize: 14,
@@ -125,18 +126,13 @@ class CompanyProfileScreen extends StatelessWidget {
                     child: Column(
                       children: [
                         _contactItem(Icons.email, 'Email', company.email),
-                        _contactItem(Icons.phone, 'Telepon', company.phone),
                         if (company.whatsapp != null)
-                          _contactItem(Icons.chat,
+                          _contactItem(FontAwesomeIcons.whatsapp,
                               'WhatsApp', company.whatsapp!),
-                        if (company.address != null)
-                          _contactItem(
-                              Icons.location_on, 'Alamat', company.address!),
                       ],
                     ),
                   ),
                   if (company.instagram != null ||
-                      company.twitter != null ||
                       company.discord != null) ...[
                     const SizedBox(height: 24),
                     const Text(
@@ -151,13 +147,10 @@ class CompanyProfileScreen extends StatelessWidget {
                       child: Column(
                         children: [
                           if (company.instagram != null)
-                            _contactItem(Icons.camera_alt,
+                            _contactItem(FontAwesomeIcons.instagram,
                                 'Instagram', '@${company.instagram}'),
-                          if (company.twitter != null)
-                            _contactItem(Icons.alternate_email,
-                                'Twitter', '@${company.twitter}'),
                           if (company.discord != null)
-                            _contactItem(Icons.headset_mic,
+                            _contactItem(FontAwesomeIcons.discord,
                                 'Discord', company.discord!),
                         ],
                       ),
