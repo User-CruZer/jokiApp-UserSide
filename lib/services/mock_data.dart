@@ -100,7 +100,7 @@ class MockData {
     }
 
     for (int i = 0; i < 3; i++) {
-      final customerNames = ['Budi Santoso', 'Siti Rahayu', 'Ahmad Fauzi'];
+      final customerNames = ['WK-Benshing', 'Siti Rahayu', 'Ahmad Fauzi'];
       final customer = User(
         id: nextId,
         name: customerNames[i],
