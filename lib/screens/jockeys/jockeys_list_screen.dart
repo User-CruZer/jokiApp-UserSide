@@ -70,7 +70,7 @@ class _JockeysListScreenState extends State<JockeysListScreen> {
                                 fontWeight: FontWeight.w600),
                           ),
                           subtitle: Text(
-                            jockey.email,
+                            DataService.getProfileByUserId(jockey.id)?.bio ?? '',
                             style: const TextStyle(fontSize: 12),
                           ),
                           trailing: StatusBadge(status: jockey.status),

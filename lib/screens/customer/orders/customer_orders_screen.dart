@@ -32,7 +32,17 @@ class _CustomerOrdersScreenState extends State<CustomerOrdersScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Pesanan Saya')),
+      appBar: AppBar(
+        title: const Text('Pesanan Saya'),
+        actions: [
+          IconButton(
+            icon: const Icon(Icons.home_outlined),
+            tooltip: 'Kembali ke Home',
+            onPressed: () => Navigator.pushNamedAndRemoveUntil(
+                context, '/home', (route) => false),
+          ),
+        ],
+      ),
       body: Consumer<CustomerProvider>(
         builder: (context, cp, _) {
           var orders = cp.orders;

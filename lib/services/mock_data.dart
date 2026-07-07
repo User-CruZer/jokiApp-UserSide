@@ -74,27 +74,35 @@ class MockData {
       country: 'Indonesia',
     ));
 
-    for (int i = 0; i < 4; i++) {
-      final jockeyNames = [
-        'JokiMaster99',
-        'ProGamerJoki',
-        'SpeedRunJoki',
-        'GachaKing'
-      ];
+    final jockeyData = [
+      {'name': 'Cruzer', 'bio': 'Ingpokan Endgame Mangkrak anda', 'status': 'active'},
+      {'name': 'HengZin', 'bio': 'Siap libas Endgame 24/7', 'status': 'active'},
+      {'name': 'Fitra', 'bio': 'Iyah Aku WK Gengshing ngapa emg? Btw infokan HSR', 'status': 'active'},
+      {'name': 'Ritsu', 'bio': 'Siap bantu weh pokoknya', 'status': 'active'},
+      {'name': 'Arrayy', 'bio': 'The Greatest Factory Engineering Thats Ever Lived', 'status': 'active'},
+      {'name': 'RagingZet', 'bio': 'Ex Top Global Endgame WUWA', 'status': 'active'},
+      {'name': 'wallenstein', 'bio': 'Your Friendly Content Creator', 'status': 'active'},
+      {'name': '4danz', 'bio': 'Clank* Clank* Clank* Aku PGR', 'status': 'active'},
+      {'name': 'Ryota', 'bio': 'OPEN JOKI GENSHIN', 'status': 'active'},
+      {'name': 'El', 'bio': 'Siap Explore explore map NTE Ampe Kering', 'status': 'busy'},
+      {'name': 'RyadZ', 'bio': 'underrated game Reverse: 1999 FR', 'status': 'busy'},
+      {'name': 'DIMSK', 'bio': 'Walau aku pensi Guardian Tales aku tetap open joki', 'status': 'busy'},
+    ];
+    for (final data in jockeyData) {
       final jockey = User(
         id: nextId,
-        name: jockeyNames[i],
-        email: 'joki${i + 1}@jasajoki.com',
-        phone: '08123456789$i',
+        name: data['name'] as String,
+        email: '',
         role: 'jockey',
-        createdAt: DateTime(2024, 1, 1 + i),
+        status: data['status'] as String,
+        createdAt: DateTime(2024, 1, 1),
       );
       users.add(jockey);
       profiles.add(Profile(
         id: nextId,
         userId: jockey.id,
-        bio: 'Joki berpengalaman siap membantu Anda.',
-        city: ['Jakarta', 'Bandung', 'Surabaya', 'Yogyakarta'][i],
+        bio: data['bio'] as String,
+        city: 'Jakarta',
         country: 'Indonesia',
       ));
     }
@@ -478,8 +486,9 @@ class MockData {
   static void _seedOrders() {
     final customer1 = users.firstWhere((u) => u.email == 'customer1@gmail.com');
     final customer2 = users.firstWhere((u) => u.email == 'customer2@gmail.com');
-    final jockey1 = users.firstWhere((u) => u.email == 'joki1@jasajoki.com');
-    final jockey2 = users.firstWhere((u) => u.email == 'joki2@jasajoki.com');
+    final allJockeys = users.where((u) => u.role == 'jockey').toList();
+    final jockey1 = allJockeys[0];
+    final jockey2 = allJockeys[1];
     final gi = games.firstWhere((g) => g.slug == 'genshin-impact');
     final ww = games.firstWhere((g) => g.slug == 'wuthering-waves');
     final abyss = services.firstWhere((s) => s.slug == 'spiral-abyss');
@@ -501,43 +510,43 @@ class MockData {
       gameServer: 'Asia',
       notes: 'Tolong dikerjakan secepatnya',
       status: 'completed',
-      acceptedAt: DateTime(2024, 3, 2),
-      completedAt: DateTime(2024, 3, 5),
+      acceptedAt: DateTime(2026, 3, 2),
+      completedAt: DateTime(2026, 3, 5),
       credentialVisible: false,
       customer: customer1,
       jockey: jockey1,
       game: gi,
       service: abyss,
-      createdAt: DateTime(2024, 3, 1),
+      createdAt: DateTime(2026, 3, 1),
     );
     orders.add(order1);
 
     orderStatuses.addAll([
       OrderStatus(id: nextId, orderId: order1.id, status: 'pending',
-          createdAt: DateTime(2024, 3, 1)),
+          createdAt: DateTime(2026, 3, 1)),
       OrderStatus(id: nextId, orderId: order1.id, status: 'confirmed',
-          createdAt: DateTime(2024, 3, 1)),
+          createdAt: DateTime(2026, 3, 1)),
       OrderStatus(id: nextId, orderId: order1.id, status: 'accepted',
-          createdAt: DateTime(2024, 3, 2)),
+          createdAt: DateTime(2026, 3, 2)),
       OrderStatus(id: nextId, orderId: order1.id, status: 'in_progress',
-          createdAt: DateTime(2024, 3, 2)),
+          createdAt: DateTime(2026, 3, 2)),
       OrderStatus(id: nextId, orderId: order1.id, status: 'completed',
-          createdAt: DateTime(2024, 3, 5)),
+          createdAt: DateTime(2026, 3, 5)),
     ]);
 
     orderProgresses.addAll([
       OrderProgress(id: nextId, orderId: order1.id, jockeyId: jockey1.id,
           description: 'Memulai joki Spiral Abyss',
-          progressPercentage: 10, createdAt: DateTime(2024, 3, 2)),
+          progressPercentage: 10, createdAt: DateTime(2026, 3, 2)),
       OrderProgress(id: nextId, orderId: order1.id, jockeyId: jockey1.id,
           description: 'Progress 50% Spiral Abyss',
-          progressPercentage: 50, createdAt: DateTime(2024, 3, 3)),
+          progressPercentage: 50, createdAt: DateTime(2026, 3, 3)),
       OrderProgress(id: nextId, orderId: order1.id, jockeyId: jockey1.id,
           description: 'Spiral Abyss hampir selesai',
-          progressPercentage: 85, createdAt: DateTime(2024, 3, 4)),
+          progressPercentage: 85, createdAt: DateTime(2026, 3, 4)),
       OrderProgress(id: nextId, orderId: order1.id, jockeyId: jockey1.id,
           description: 'Spiral Abyss selesai 100%',
-          progressPercentage: 100, createdAt: DateTime(2024, 3, 5)),
+          progressPercentage: 100, createdAt: DateTime(2026, 3, 5)),
     ]);
 
     final order2 = Order(
@@ -598,13 +607,13 @@ class MockData {
       customer: customer1,
       game: gi,
       service: stylgian,
-      createdAt: DateTime(2024, 3, 15),
+      createdAt: DateTime(2026, 3, 15),
     );
     orders.add(order3);
 
     orderStatuses.add(
       OrderStatus(id: nextId, orderId: order3.id, status: 'pending',
-          createdAt: DateTime(2024, 3, 15)),
+          createdAt: DateTime(2026, 3, 15)),
     );
 
     final order4 = Order(
@@ -621,30 +630,31 @@ class MockData {
       gameUid: '998877665',
       gameServer: 'America',
       status: 'cancelled',
-      cancelledAt: DateTime(2024, 3, 12),
+      cancelledAt: DateTime(2026, 3, 12),
       cancellationReason: 'Membatalkan pesanan',
       credentialVisible: true,
       customer: customer1,
       jockey: jockey1,
       game: gi,
       service: abyss,
-      createdAt: DateTime(2024, 3, 10),
+      createdAt: DateTime(2026, 3, 10),
     );
     orders.add(order4);
 
     orderStatuses.addAll([
       OrderStatus(id: nextId, orderId: order4.id, status: 'pending',
-          createdAt: DateTime(2024, 3, 10)),
+          createdAt: DateTime(2026, 3, 10)),
       OrderStatus(id: nextId, orderId: order4.id, status: 'confirmed',
-          createdAt: DateTime(2024, 3, 10)),
+          createdAt: DateTime(2026, 3, 10)),
       OrderStatus(id: nextId, orderId: order4.id, status: 'cancelled',
-          createdAt: DateTime(2024, 3, 12)),
+          createdAt: DateTime(2026, 3, 12)),
     ]);
   }
 
   static void _seedReviews() {
     final customer1 = users.firstWhere((u) => u.email == 'customer1@gmail.com');
-    final jockey1 = users.firstWhere((u) => u.email == 'joki1@jasajoki.com');
+    final allJockeys = users.where((u) => u.role == 'jockey').toList();
+    final jockey1 = allJockeys[0];
     final gi = games.firstWhere((g) => g.slug == 'genshin-impact');
     final abyss = services.firstWhere((s) => s.slug == 'spiral-abyss');
     final completedOrder = orders.firstWhere((o) => o.status == 'completed');
@@ -664,7 +674,7 @@ class MockData {
       game: gi,
       service: abyss,
       order: completedOrder,
-      createdAt: DateTime(2024, 3, 6),
+      createdAt: DateTime(2026, 3, 6),
     ));
   }
 
